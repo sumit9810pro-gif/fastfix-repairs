@@ -1,0 +1,28 @@
+// Version: 1.0.0
+type BookingId__572944220 = Nat;
+type BookingId__892708521 = BookingId__572944220;
+type BookingStatus__10176221 = {#Completed; #Pending};
+type Booking__628731632 =
+  {
+    customerName : Text;
+    id : BookingId__892708521;
+    phone : Text;
+    preferredDateTime : Text;
+    problemDescription : Text;
+    serviceType : ServiceType__207728003;
+    var status : BookingStatus__10176221;
+    submittedAt : Timestamp__1016684092
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ServiceType__207728003 = {#FridgeRepair; #WashingMachineRepair};
+type Timestamp__1016684092 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+actor {
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__628731632]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "Nunito", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+    --radius: 0.5rem;
+
+    --background: 0.98 0.01 260;
+    --foreground: 0.12 0.02 260;
+    --card: 0.995 0.005 260;
+    --card-foreground: 0.12 0.02 260;
+    --popover: 0.995 0.005 260;
+    --popover-foreground: 0.12 0.02 260;
+
+    --primary: 0.48 0.15 260;
+    --primary-foreground: 0.98 0.005 260;
+
+    --secondary: 0.72 0.18 50;
+    --secondary-foreground: 0.12 0.02 260;
+    --muted: 0.92 0.01 260;
+    --muted-foreground: 0.48 0.02 260;
+
+    --accent: 0.75 0.16 270;
+    --accent-foreground: 0.12 0.02 260;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.015 260;
+    --input: 0.92 0.01 260;
+    --ring: 0.75 0.16 270;
+
+    --chart-1: 0.48 0.15 260;
+    --chart-2: 0.72 0.18 50;
+    --chart-3: 0.75 0.16 270;
+    --chart-4: 0.65 0.12 200;
+    --chart-5: 0.58 0.14 240;
+
+    --sidebar: 0.995 0.005 260;
+    --sidebar-foreground: 0.12 0.02 260;
+    --sidebar-primary: 0.48 0.15 260;
+    --sidebar-primary-foreground: 0.98 0.005 260;
+    --sidebar-accent: 0.75 0.16 270;
+    --sidebar-accent-foreground: 0.12 0.02 260;
+    --sidebar-border: 0.88 0.015 260;
+    --sidebar-ring: 0.75 0.16 270;
+  }
+
+  .dark {
+    --background: 0.14 0.03 255;
+    --foreground: 0.94 0.01 260;
+    --card: 0.18 0.025 255;
+    --card-foreground: 0.94 0.01 260;
+    --popover: 0.22 0.02 255;
+    --popover-foreground: 0.94 0.01 260;
+
+    --primary: 0.68 0.16 265;
+    --primary-foreground: 0.14 0.03 255;
+
+    --secondary: 0.78 0.19 48;
+    --secondary-foreground: 0.15 0.03 260;
+    --muted: 0.25 0.015 260;
+    --muted-foreground: 0.62 0.01 260;
+
+    --accent: 0.82 0.18 275;
+    --accent-foreground: 0.14 0.03 255;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.14 0.03 255;
+
+    --border: 0.28 0.015 260;
+    --input: 0.25 0.015 260;
+    --ring: 0.82 0.18 275;
+
+    --chart-1: 0.68 0.16 265;
+    --chart-2: 0.78 0.19 48;
+    --chart-3: 0.82 0.18 275;
+    --chart-4: 0.72 0.14 210;
+    --chart-5: 0.65 0.15 245;
+
+    --sidebar: 0.18 0.025 255;
+    --sidebar-foreground: 0.94 0.01 260;
+    --sidebar-primary: 0.68 0.16 265;
+    --sidebar-primary-foreground: 0.14 0.03 255;
+    --sidebar-accent: 0.82 0.18 275;
+    --sidebar-accent-foreground: 0.14 0.03 255;
+    --sidebar-border: 0.28 0.015 260;
+    --sidebar-ring: 0.82 0.18 275;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)),
+      oklch(var(--accent))
+    );
+  }
+
+  .gradient-warm {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--secondary)),
+      oklch(0.78 0.12 38)
+    );
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("/assets/fonts/Nunito.woff2") format("woff2");
+  font-weight: 400 700;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 600;
+}

@@ -1,0 +1,20 @@
+{
+  "overview": "Professional repair service website for Ronak's appliance repair business. Features a 3D hero, service listings for fridge and washing machine repair, a booking form, and contact info with visiting charges.",
+  "features": [
+    "3D animated hero section",
+    "Fridge & Washing Machine service cards with ₹150 visiting charge",
+    "Online booking form with backend storage",
+    "Owner contact (Ronak, 9289748694) prominently displayed",
+    "100% guarantee badge",
+    "Responsive modern design"
+  ],
+  "category": "business-services",
+  "tags": [
+    "repair",
+    "appliance",
+    "booking",
+    "3d",
+    "service-website"
+  ],
+  "last_updated": "2026-04-18T18:47:16.056Z"
+}

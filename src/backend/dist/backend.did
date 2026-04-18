@@ -1,0 +1,36 @@
+type Timestamp = int;
+type SubmitBookingRequest = 
+ record {
+   customerName: text;
+   phone: text;
+   preferredDateTime: text;
+   problemDescription: text;
+   serviceType: ServiceType;
+ };
+type ServiceType = 
+ variant {
+   FridgeRepair;
+   WashingMachineRepair;
+ };
+type BookingView = 
+ record {
+   customerName: text;
+   id: BookingId;
+   phone: text;
+   preferredDateTime: text;
+   problemDescription: text;
+   serviceType: ServiceType;
+   status: BookingStatus;
+   submittedAt: Timestamp;
+ };
+type BookingStatus = 
+ variant {
+   Completed;
+   Pending;
+ };
+type BookingId = nat;
+service : {
+  getAllBookings: () -> (vec BookingView) query;
+  submitBooking: (req: SubmitBookingRequest) -> (BookingView);
+  updateBookingStatus: (id: BookingId, status: BookingStatus) -> (bool);
+}
